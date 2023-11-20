@@ -51,8 +51,32 @@ Note that while control of the SDA line is passed around from MASTER to SLAVE an
 
 ![36691](https://github.com/shaju786222/I2C-Protocol-In-Embedded-Systems/assets/40295183/c8c9f1f8-b51b-4d5f-bb48-744719872201)
 
+ I2C Software Protocol
+=======================
+ write to a slave device: 
 
+1. Send a start sequence
+2. Send the I2C address of the slave with the R/W bit low (even address)
+3. Send the internal register number you want to write to
+4. Send the data byte
+5. [Optionally, send any further data bytes]
+6. Send the stop sequence.
 
+As an example, you have an SRF08 at the factory default address of 0xE0. To start the SRF08 ranging you would write 0x51 to the command register at 0x00 like this:
+1. Send a start sequence
+2. Send 0xE0 ( I2C address of the SRF08 with the R/W bit low (even address)
+3. Send 0x00 (Internal address of the command register)
+4. Send 0x51 (The command to start the SRF08 ranging)
+5. Send the stop sequence.
+
+Reading from the Slave
+1. Send a start sequence
+2. Send 0xC0 ( I2C address of the CMPS03 with the R/W bit low (even address)
+3. Send 0x01 (Internal address of the bearing register)
+4. Send a start sequence again (repeated start)
+5. Send 0xC1 ( I2C address of the CMPS03 with the R/W bit high (odd address)
+6. Read data byte from CMPS03
+7. Send the stop sequence.
 
 
 
