@@ -11,4 +11,5 @@ Philips originally developed I2C for communication between devices inside of a T
 
 I2 C is appropriate for interfacing to devices on a single board, and can be stretched across multiple boards inside a closed system, but not much further. An example is a host CPU on a main embedded board using I2C to communicate with user interface devices located on a separate front panel board. A second example is SDRAM DIMMs, which can feature an I2C EEPROM containing parameters needed to correctly configure a memory controller for that module.
 
-I2C is a two-wire serial bus, as shown in Figure 1. There’s no need for chip select or arbitration logic, making it cheap and simple to implement in hardware.
+I2C is a two-wire serial bus. There’s no need for chip select or arbitration logic, making it cheap and simple to implement in hardware.
+
